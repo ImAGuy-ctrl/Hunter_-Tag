@@ -1,0 +1,52 @@
+[gd_scene format=3 uid="uid://1enchefyqv52"]
+
+[ext_resource type="Script" uid="uid://dn5583blauaru" path="res://Scenes/starting_screen.gd" id="1_8tbkh"]
+[ext_resource type="Texture2D" uid="uid://0meou5g6mpqs" path="res://Sprite-0002.png" id="2_pjn4q"]
+
+[node name="Starting screen" type="Node2D" unique_id=555101919]
+script = ExtResource("1_8tbkh")
+
+[node name="Sprite0002" type="Sprite2D" parent="." unique_id=1014810269]
+position = Vector2(629, 338)
+scale = Vector2(48.25, 26.031248)
+texture = ExtResource("2_pjn4q")
+
+[node name="Title" type="Label" parent="." unique_id=1448105443]
+offset_left = 14.0
+offset_top = 60.0
+offset_right = 255.0
+offset_bottom = 148.0
+theme_override_font_sizes/font_size = 64
+text = "Hunters Tag"
+vertical_alignment = 1
+
+[node name="start" type="Button" parent="." unique_id=2021367173]
+offset_left = 3.0
+offset_top = 229.0
+offset_right = 244.0
+offset_bottom = 304.0
+theme_override_font_sizes/font_size = 32
+text = "Start"
+alignment = 0
+
+[node name="quit" type="Button" parent="." unique_id=873998952]
+offset_left = 2.0
+offset_top = 377.0
+offset_right = 243.0
+offset_bottom = 452.0
+theme_override_font_sizes/font_size = 32
+text = "Quit"
+alignment = 0
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=405746712]
+position = Vector2(570, 314)
+
+[node name="Label" type="Label" parent="." unique_id=1322477811]
+offset_left = 571.0
+offset_top = 431.0
+offset_right = 611.0
+offset_bottom = 454.0
+scale = Vector2(4.3, 7.6)
+
+[connection signal="pressed" from="start" to="." method="_on_start_pressed"]
+[connection signal="pressed" from="quit" to="." method="_on_quit_pressed"]

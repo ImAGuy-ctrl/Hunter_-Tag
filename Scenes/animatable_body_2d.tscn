@@ -1,0 +1,32 @@
+[gd_scene format=3 uid="uid://bcyf3o5wg6la6"]
+
+[ext_resource type="Script" uid="uid://bjq0uenpbpb63" path="res://Scripts/trap.gd" id="1_h7rxe"]
+[ext_resource type="Texture2D" uid="uid://86g5c52ghgig" path="res://Spike thingy1.png" id="2_4us8c"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_tjc42"]
+radius = 24.020824
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_h7rxe"]
+radius = 17.029387
+
+[node name="Spike trap" type="AnimatableBody2D" unique_id=152544736]
+collision_layer = 8
+collision_mask = 8
+script = ExtResource("1_h7rxe")
+
+[node name="stun_box" type="CollisionShape2D" parent="." unique_id=839878534]
+shape = SubResource("CircleShape2D_tjc42")
+disabled = true
+
+[node name="player_detect" type="Area2D" parent="." unique_id=1798667044]
+collision_layer = 0
+collision_mask = 5
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="player_detect" unique_id=711420972]
+shape = SubResource("CircleShape2D_h7rxe")
+
+[node name="SpikeThingy1" type="Sprite2D" parent="." unique_id=2019454449]
+scale = Vector2(2, 2)
+texture = ExtResource("2_4us8c")
+
+[connection signal="body_entered" from="player_detect" to="." method="_on_area_2d_body_entered"]

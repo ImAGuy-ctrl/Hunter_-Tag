@@ -1,0 +1,42 @@
+[gd_scene format=3 uid="uid://i1o46fqpml8b"]
+
+[ext_resource type="Script" uid="uid://d0mox6apkistx" path="res://Scenes/victory_screen.gd" id="1_oq8vb"]
+[ext_resource type="Texture2D" uid="uid://0meou5g6mpqs" path="res://Sprite-0002.png" id="2_mubwb"]
+
+[node name="Victory Screen" type="Node2D" unique_id=1362359921]
+script = ExtResource("1_oq8vb")
+
+[node name="Sprite0002" type="Sprite2D" parent="." unique_id=1039363580]
+position = Vector2(688.99994, 291)
+scale = Vector2(48.25, 26.031248)
+texture = ExtResource("2_mubwb")
+
+[node name="Label" type="Label" parent="." unique_id=1057587658]
+offset_right = 40.0
+offset_bottom = 23.0
+theme_override_font_sizes/font_size = 32
+text = "Px looses!"
+
+[node name="quit" type="Button" parent="." unique_id=1054735869]
+offset_left = 4.0
+offset_top = 206.0
+offset_right = 245.0
+offset_bottom = 281.0
+theme_override_font_sizes/font_size = 32
+text = "Quit"
+alignment = 0
+
+[node name="start" type="Button" parent="." unique_id=1305437164]
+offset_left = 4.0
+offset_top = 68.0
+offset_right = 245.0
+offset_bottom = 143.0
+theme_override_font_sizes/font_size = 32
+text = "Play Again?"
+alignment = 0
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=699371898]
+position = Vector2(545, 289)
+
+[connection signal="pressed" from="quit" to="." method="_on_quit_pressed"]
+[connection signal="pressed" from="start" to="." method="_on_start_pressed"]

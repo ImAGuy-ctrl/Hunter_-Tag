@@ -1,0 +1,20 @@
+[gd_scene format=3 uid="uid://cnbq6b625r6an"]
+
+[ext_resource type="Script" uid="uid://cbfmkvhpfiihp" path="res://Scripts/walkatron.gd" id="1_qmm05"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_fop80"]
+size = Vector2(20, 21)
+
+[node name="Walkatron" type="CharacterBody2D" unique_id=941997704]
+script = ExtResource("1_qmm05")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1259104888]
+shape = SubResource("RectangleShape2D_fop80")
+
+[node name="right" type="RayCast2D" parent="." unique_id=1027826117]
+rotation = -1.5707964
+target_position = Vector2(-8.305164e-07, 19)
+
+[node name="left" type="RayCast2D" parent="." unique_id=141266372]
+rotation = 1.5707964
+target_position = Vector2(-8.305164e-07, 19)

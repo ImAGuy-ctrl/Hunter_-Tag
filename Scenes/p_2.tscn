@@ -1,0 +1,144 @@
+[gd_scene format=3 uid="uid://c6m7rnfxlnu5p"]
+
+[ext_resource type="Script" uid="uid://l15o8cvq6lh7" path="res://Scripts/p_2.gd" id="1_flx4a"]
+[ext_resource type="Texture2D" uid="uid://524cb66qbwge" path="res://Player 2.png" id="2_daed8"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_daed8"]
+size = Vector2(52.678062, 83.00006)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_0a2sr"]
+size = Vector2(48.625874, 72.000015)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_51yxw"]
+size = Vector2(59.816257, 95.51669)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_dvrjj"]
+size = Vector2(100.78627, 64.10956)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_87s4f"]
+size = Vector2(47.61284, 52.999992)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_daed8"]
+atlas = ExtResource("2_daed8")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_51yxw"]
+atlas = ExtResource("2_daed8")
+region = Rect2(32, 32, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_dvrjj"]
+atlas = ExtResource("2_daed8")
+region = Rect2(32, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_87s4f"]
+atlas = ExtResource("2_daed8")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0a2sr"]
+atlas = ExtResource("2_daed8")
+region = Rect2(0, 32, 32, 32)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_wy7c3"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_daed8")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_51yxw")
+}],
+"loop": true,
+"name": &"idle",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_dvrjj")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_87s4f")
+}],
+"loop": true,
+"name": &"run",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_0a2sr")
+}],
+"loop": true,
+"name": &"slide",
+"speed": 5.0
+}]
+
+[node name="P2" type="CharacterBody2D" unique_id=1876612265]
+scale = Vector2(0.9871289, 1)
+collision_layer = 133
+collision_mask = 5
+script = ExtResource("1_flx4a")
+
+[node name="Area2D" type="Area2D" parent="." unique_id=232539104]
+scale = Vector2(0.99999994, 0.99999994)
+collision_layer = 2
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=1341011958]
+position = Vector2(-2.0260706, 18.499994)
+scale = Vector2(0.7050624, 0.59696376)
+shape = SubResource("RectangleShape2D_daed8")
+debug_color = Color(0.99706763, 0, 0.18337938, 0.41960785)
+
+[node name="Timer" type="Timer" parent="." unique_id=441452110]
+wait_time = 0.05
+one_shot = true
+
+[node name="Area2D3" type="Area2D" parent="." unique_id=1186270297]
+collision_layer = 8
+collision_mask = 8
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D3" unique_id=182810168]
+position = Vector2(-2.0260775, 19.999992)
+scale = Vector2(0.70506287, 0.596964)
+shape = SubResource("RectangleShape2D_0a2sr")
+
+[node name="Main_collide" type="CollisionShape2D" parent="." unique_id=608436818]
+light_mask = 5
+visibility_layer = 5
+position = Vector2(-2.0260735, 18.68108)
+scale = Vector2(0.6491215, 0.5334999)
+shape = SubResource("RectangleShape2D_51yxw")
+
+[node name="Slide_Collide" type="CollisionShape2D" parent="." unique_id=238905197]
+light_mask = 5
+visibility_layer = 5
+position = Vector2(-1.0130349, 27.999996)
+scale = Vector2(0.6016238, 0.50938404)
+shape = SubResource("RectangleShape2D_dvrjj")
+disabled = true
+
+[node name="Jump_buffer" type="RayCast2D" parent="." unique_id=1628307624]
+position = Vector2(-2.0260737, 15.999998)
+scale = Vector2(2.0330422, 0.6160271)
+target_position = Vector2(0, 56.20519)
+collision_mask = 4
+
+[node name="Area2D2" type="Area2D" parent="." unique_id=1003363654]
+collision_layer = 4
+collision_mask = 4
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D2" unique_id=1652734236]
+position = Vector2(-1.5195578, 18.499985)
+scale = Vector2(0.99999964, 0.99999964)
+shape = SubResource("RectangleShape2D_87s4f")
+
+[node name="animation" type="AnimatedSprite2D" parent="." unique_id=755258924]
+position = Vector2(-1.013039, 13)
+scale = Vector2(2, 2)
+sprite_frames = SubResource("SpriteFrames_wy7c3")
+animation = &"idle"
+
+[connection signal="body_entered" from="Area2D" to="." method="_on_area_2d_body_entered"]
+[connection signal="body_exited" from="Area2D" to="." method="_on_area_2d_body_exited"]
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]
+[connection signal="body_entered" from="Area2D3" to="." method="_on_area_2d_3_body_entered"]
+[connection signal="body_entered" from="Area2D2" to="." method="_on_area_2d_2_body_entered"]
